@@ -27,6 +27,14 @@ const faqs = [
     q: "Daily, weekly or monthly?",
     a: "All three. Weekly and monthly rates are lower than the daily board. Ask on WhatsApp for the current figure on the car you want.",
   },
+  {
+    q: "Do you cover Sabzazar, Marghzar and other Lahore areas?",
+    a: "Yes. Rent a car near Sabzazar, rent a car in Marghzar, DHA, Gulberg, Johar Town, Model Town, Township, Cantt, Bahria Town, Thokar Niaz Baig and more. We arrange pickup or delivery across Lahore.",
+  },
+  {
+    q: "Can I book rent a car in Lahore for same-day use?",
+    a: "Often yes, if the car is free. Message the desk with your area, dates and preferred model and we confirm quickly.",
+  },
 ];
 
 export function FaqList() {

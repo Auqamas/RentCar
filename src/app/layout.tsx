@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
-import { site } from "@/lib/site";
+import { LocalBusinessJsonLd } from "@/components/LocalBusinessJsonLd";
+import { seoKeywords, site } from "@/lib/site";
 import "./globals.css";
 
 const display = Outfit({
@@ -17,30 +18,27 @@ const body = Inter({
 export const metadata: Metadata = {
   applicationName: site.name,
   title: {
-    default: `${site.name} | Rent a Car Lahore`,
+    default: `${site.name} | Rent a Car in Lahore`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  keywords: [
-    "rent a car Lahore",
-    "car rental Lahore",
-    "self drive car Lahore",
-    "car with driver Lahore",
-    "Lahore airport car rental",
-  ],
+  keywords: [...seoKeywords],
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} | Rent a Car Lahore`,
+    title: `${site.name} | Rent a Car in Lahore`,
     description: site.description,
     images: [{ url: "cars/range-rover.jpg", alt: "Ali Baba Rent a Car fleet" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | Rent a Car Lahore`,
+    title: `${site.name} | Rent a Car in Lahore`,
     description: site.description,
     images: ["cars/range-rover.jpg"],
+  },
+  alternates: {
+    canonical: "/",
   },
   icons: {
     icon: [
@@ -60,7 +58,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${display.variable} ${body.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-black pb-20 text-white">{children}</body>
+      <body className="min-h-full bg-black pb-20 text-white">
+        <LocalBusinessJsonLd />
+        {children}
+      </body>
     </html>
   );
 }

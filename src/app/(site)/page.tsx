@@ -18,6 +18,7 @@ import { HomeSearch } from "@/components/HomeSearch";
 import { HowItWorks } from "@/components/HowItWorks";
 import { PhoneLink } from "@/components/PhoneLink";
 import { PublicImage } from "@/components/PublicImage";
+import { ServiceAreas } from "@/components/ServiceAreas";
 import { FacebookIcon, InstagramIcon } from "@/components/SocialIcons";
 import { getFeaturedCars, getPublicCars } from "@/lib/cars";
 import { routes, site } from "@/lib/site";
@@ -140,8 +141,9 @@ export default async function HomePage() {
               <span className="block text-brand">Ready when you are.</span>
             </h1>
             <p className="mt-5 max-w-xl text-sm leading-7 text-zinc-300 sm:text-base">
-              Self-drive or with a professional driver. From Alto and Corolla to Prado,
-              Land Cruiser and Range Rover—book for a day, a month or an outstation trip.
+              Rent a car in Lahore — self-drive or with a professional driver. From Alto and
+              Corolla to Prado, Land Cruiser and Range Rover for a day, a month or an outstation
+              trip.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
@@ -267,6 +269,8 @@ export default async function HomePage() {
       </section>
 
       <HowItWorks />
+
+      <ServiceAreas />
 
       <section className="px-5 sm:px-8 lg:px-12 mt-16">
         <div className="flex flex-wrap items-end justify-between gap-4">

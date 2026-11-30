@@ -6,7 +6,7 @@ import { getPublicCars } from "@/lib/cars";
 export const metadata: Metadata = {
   title: "Cars for Rent in Lahore",
   description:
-    "Browse economy cars, sedans, family vehicles and premium SUVs available from Ali Baba Rent a Car.",
+    "Browse cars for rent in Lahore — economy, sedan, family and premium SUVs. Pickup near Sabzazar, Marghzar, DHA, Gulberg, Johar Town and Lahore Airport.",
 };
 
 export default async function CarsPage() {
@@ -17,11 +17,11 @@ export default async function CarsPage() {
       <section className="border-b border-white/10 bg-gradient-to-br from-[#211010] to-black px-5 py-12 sm:px-8 lg:px-12">
         <p className="text-xs uppercase tracking-[0.22em] text-brand">Available fleet</p>
         <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
-          Choose the car that fits your trip.
+          Rent a car in Lahore — choose your ride
         </h1>
         <p className="mt-4 max-w-xl text-sm leading-7 text-muted">
-          City cars, sedans, family options and premium SUVs. Open any car for details, then send
-          your dates for current availability.
+          City cars, sedans, family options and premium SUVs for rent a car near Sabzazar,
+          Marghzar, DHA, Gulberg, Johar Town and more. Open any car, then send your dates.
         </p>
       </section>
       <div className="pt-10">

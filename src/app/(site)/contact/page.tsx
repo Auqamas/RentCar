@@ -4,7 +4,11 @@ import { ContactForm } from "@/components/ContactForm";
 import { PhoneLink } from "@/components/PhoneLink";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = {
+  title: "Contact | Rent a Car in Lahore",
+  description:
+    "Contact Ali Baba Rent a Car for rent a car in Lahore, near Sabzazar, Marghzar, DHA, Gulberg, Johar Town and airport pickup.",
+};
 
 export default function ContactPage() {
   return (
@@ -14,6 +18,10 @@ export default function ContactPage() {
         <h1 className="mt-3 font-display text-5xl font-extrabold tracking-tight">
           Speak to the desk.
         </h1>
+        <p className="mt-4 max-w-md text-sm leading-7 text-muted">
+          Book rent a car in Lahore, rent a car near Sabzazar, rent a car in Marghzar, or pickup
+          from DHA, Gulberg, Johar Town and the airport.
+        </p>
         <div className="panel mt-8 space-y-4 p-6">
           <p className="text-xs uppercase tracking-[0.18em] text-brand">Booking lines</p>
           {site.phones.map((item) => (

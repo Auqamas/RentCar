@@ -4,7 +4,11 @@ import { PhoneLink } from "@/components/PhoneLink";
 import { PublicImage } from "@/components/PublicImage";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "About Us" };
+export const metadata: Metadata = {
+  title: "About Us | Rent a Car in Lahore",
+  description:
+    "Ali Baba Rent a Car serves Lahore with self-drive and with-driver hire near Sabzazar, Marghzar, DHA, Gulberg, Johar Town and the airport.",
+};
 
 export default function AboutPage() {
   return (
@@ -16,9 +20,10 @@ export default function AboutPage() {
             Local service. Straight answers. The right car for the trip.
           </h1>
           <p className="mt-5 max-w-xl text-base leading-8 text-muted">
-            {site.name} is operated by {site.owner}. We arrange self-drive and with-driver
-            vehicles from Lahore for city use, airport transfers, business travel, weddings
-            and outstation journeys.
+            {site.name} is operated by {site.owner}. We arrange rent a car in Lahore for city
+            use, airport transfers, business travel, weddings and outstation journeys — including
+            pickup near Sabzazar, Marghzar, DHA, Gulberg, Johar Town, Model Town, Township and
+            Cantt.
           </p>
           <div className="mt-7 space-y-3">
             {[

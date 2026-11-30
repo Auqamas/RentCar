@@ -3,7 +3,11 @@ import Link from "next/link";
 import { FaqList } from "@/components/FaqList";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Help" };
+export const metadata: Metadata = {
+  title: "Help | Rent a Car in Lahore",
+  description:
+    "FAQs for rent a car in Lahore — Sabzazar, Marghzar, airport pickup, self-drive, with driver, fuel and outstation.",
+};
 
 export default function HelpPage() {
   return (
