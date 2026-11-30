@@ -1,51 +1,96 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
 
 const TOTAL_MS = 2800;
 const LIFT_MS = 2150;
+const FAILSAFE_MS = 4000;
+const HIDE_AFTER_LIFT_MS = 700;
 
 function finishIntro() {
   document.documentElement.classList.add("intro-done");
 }
 
 export function IntroLoader() {
+  const [mounted, setMounted] = useState(false);
   const [show, setShow] = useState(true);
+  const [lifting, setLifting] = useState(false);
+  const closedRef = useRef(false);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setMounted(true);
+    closedRef.current = false;
+
+    let alive = true;
+    let hideTimer = 0;
+    const startedAt = Date.now();
+
+    function hide() {
+      if (!alive || closedRef.current) return;
+      closedRef.current = true;
       finishIntro();
       setShow(false);
-      return;
     }
 
-    setShow(true);
+    function beginLiftAndHide() {
+      if (!alive || closedRef.current) return;
+      setLifting(true);
+      finishIntro();
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(hide, HIDE_AFTER_LIFT_MS);
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      hide();
+      return () => {
+        alive = false;
+      };
+    }
 
     const liftTimer = window.setTimeout(() => {
-      document.getElementById("intro-overlay")?.classList.add("intro-overlay-up");
+      if (alive && !closedRef.current) setLifting(true);
     }, LIFT_MS);
 
-    const doneTimer = window.setTimeout(() => {
-      finishIntro();
-      setShow(false);
-    }, TOTAL_MS);
+    const doneTimer = window.setTimeout(beginLiftAndHide, TOTAL_MS);
+    const failsafe = window.setTimeout(beginLiftAndHide, FAILSAFE_MS);
 
-    const failsafe = window.setTimeout(() => {
-      finishIntro();
-      setShow(false);
-    }, TOTAL_MS + 600);
+    function onVisible() {
+      if (!alive || closedRef.current || document.visibilityState !== "visible") return;
+      if (Date.now() - startedAt >= TOTAL_MS) beginLiftAndHide();
+    }
+
+    document.addEventListener("visibilitychange", onVisible);
 
     return () => {
-      void liftTimer;
-      void doneTimer;
-      void failsafe;
+      alive = false;
+      window.clearTimeout(liftTimer);
+      window.clearTimeout(doneTimer);
+      window.clearTimeout(failsafe);
+      window.clearTimeout(hideTimer);
+      document.removeEventListener("visibilitychange", onVisible);
     };
   }, []);
 
-  if (!show) return null;
+  function onSkip() {
+    if (closedRef.current) return;
+    setLifting(true);
+    finishIntro();
+    window.setTimeout(() => {
+      closedRef.current = true;
+      setShow(false);
+    }, HIDE_AFTER_LIFT_MS);
+  }
+
+  if (!mounted || !show) return null;
 
   return (
-    <div id="intro-overlay" className="intro-overlay" role="presentation" aria-hidden="true">
+    <div
+      id="intro-overlay"
+      className={cn("intro-overlay", lifting && "intro-overlay-up")}
+      role="presentation"
+      aria-hidden="true"
+    >
       <div className="intro-car intro-car-in">
         <svg viewBox="0 0 280 120" className="h-24 w-auto sm:h-32" fill="none">
           <ellipse cx="140" cy="104" rx="90" ry="8" fill="#111" />
@@ -72,10 +117,7 @@ export function IntroLoader() {
       <button
         type="button"
         className="absolute bottom-8 rounded-full border border-white/20 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white/80 hover:border-white hover:text-white"
-        onClick={() => {
-          finishIntro();
-          setShow(false);
-        }}
+        onClick={onSkip}
       >
         Skip
       </button>
